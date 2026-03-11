@@ -3,419 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $profile['name'] }} — Portfolio</title>
+    <title>{{ $profile['name'] }} — Company Profile</title>
 
-    {{-- Google Fonts: Playfair Display + IBM Plex Mono --}}
+    {{-- Tailwind CSS CDN --}}
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    {{-- Google Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=IBM+Plex+Mono:wght@300;400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold:    '#c8a96e',
+                        sage:    '#7a9e7e',
+                        surface: '#141414',
+                        muted:   '#7a7060',
+                        cream:   '#e8e0d0',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        mono:  ['"IBM Plex Mono"', 'monospace'],
+                        body:  ['"Lora"', 'Georgia', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
 
     <style>
-        /* ===========================
-           CSS Variables & Reset
-        =========================== */
-        :root {
-            --bg:       #0d0d0d;
-            --surface:  #141414;
-            --border:   #2a2a2a;
-            --accent:   #c8a96e;   /* warm gold */
-            --accent2:  #7a9e7e;   /* muted sage */
-            --text:     #e8e0d0;
-            --muted:    #7a7060;
-            --mono:     'IBM Plex Mono', monospace;
-            --serif:    'Playfair Display', Georgia, serif;
-            --body:     'Lora', Georgia, serif;
+        body { font-family: 'Lora', Georgia, serif; }
+        .section-line::after {
+            content: ''; display: inline-block; flex: 1;
+            height: 1px; background: #2a2a2a; margin-left: 0.8rem; vertical-align: middle;
         }
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: var(--body);
-            font-size: 17px;
-            line-height: 1.75;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* ===========================
-           Noise Texture Overlay
-        =========================== */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.4;
-        }
-
-        /* ===========================
-           Layout
-        =========================== */
-        .container {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* ===========================
-           Header / Hero
-        =========================== */
-        header {
-            padding: 5rem 0 3rem;
-            border-bottom: 1px solid var(--border);
-            animation: fadeDown 0.9s ease both;
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: flex-start;
-            gap: 2.5rem;
-            flex-wrap: wrap;
-        }
-
-        .avatar-wrap {
-            flex-shrink: 0;
-        }
-
-        .avatar {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 2px solid var(--accent);
-            object-fit: cover;
-            background: var(--surface);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--serif);
-            font-size: 2.8rem;
-            color: var(--accent);
-            letter-spacing: -1px;
-        }
-
-        .header-text { flex: 1; min-width: 220px; }
-
-        .label {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        h1 {
-            font-family: var(--serif);
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.15;
-            margin-bottom: 0.4rem;
-        }
-
-        .degree-badge {
-            display: inline-block;
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            color: var(--accent2);
-            border: 1px solid var(--accent2);
-            padding: 0.15rem 0.7rem;
-            border-radius: 2px;
-            margin-bottom: 1rem;
-            letter-spacing: 0.08em;
-        }
-
-        .location {
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-top: 0.5rem;
-        }
-
-        .location::before { content: '📍 '; }
-
-        /* Social links */
-        .socials {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.2rem;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            color: var(--muted);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1px;
-            letter-spacing: 0.05em;
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .social-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        /* ===========================
-           Sections
-        =========================== */
-        section {
-            padding: 3.5rem 0;
-            border-bottom: 1px solid var(--border);
-            animation: fadeUp 0.8s ease both;
-        }
-
-        section:nth-of-type(2) { animation-delay: 0.1s; }
-        section:nth-of-type(3) { animation-delay: 0.2s; }
-        section:nth-of-type(4) { animation-delay: 0.3s; }
-        section:nth-of-type(5) { animation-delay: 0.4s; }
-
-        .section-label {
-            font-family: var(--mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .section-label::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        /* ===========================
-           Bio / Custom About
-        =========================== */
-        .bio-text {
-            font-size: 1.05rem;
-            color: var(--text);
-            line-height: 1.85;
-            max-width: 680px;
-        }
-
-        .custom-about-box {
-            background: var(--surface);
-            border-left: 3px solid var(--accent);
-            padding: 1.5rem 2rem;
-            border-radius: 0 4px 4px 0;
-            font-size: 1rem;
-            color: var(--text);
-            line-height: 1.85;
-            margin-top: 1rem;
-            font-style: italic;
-        }
-
-        /* ===========================
-           Interests Grid
-        =========================== */
-        .interests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .interest-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 1.4rem 1.6rem;
-            transition: border-color 0.25s, transform 0.25s;
-        }
-
-        .interest-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-3px);
-        }
-
-        .interest-icon {
-            font-size: 1.7rem;
-            margin-bottom: 0.7rem;
-            display: block;
-        }
-
-        .interest-title {
-            font-family: var(--serif);
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 0.4rem;
-        }
-
-        .interest-desc {
-            font-size: 0.88rem;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        /* ===========================
-           Skills
-        =========================== */
-        .skills-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 1.4rem;
-        }
-
-        .skill-group-label {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent2);
-            margin-bottom: 0.6rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            color: var(--text);
-            background: #1c1c1c;
-            border: 1px solid var(--border);
-            padding: 0.25rem 0.8rem;
-            border-radius: 2px;
-            letter-spacing: 0.04em;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .skill-tag:hover {
-            background: #252520;
-            border-color: var(--accent);
-        }
-
-        /* ===========================
-           Footer
-        =========================== */
-        footer {
-            padding: 2.5rem 0;
-            text-align: center;
-        }
-
-        .footer-text {
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            color: var(--muted);
-            letter-spacing: 0.08em;
-        }
-
-        /* ===========================
-           Animations
-        =========================== */
         @keyframes fadeDown {
-            from { opacity: 0; transform: translateY(-18px); }
+            from { opacity: 0; transform: translateY(-16px); }
             to   { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
+            from { opacity: 0; transform: translateY(16px); }
             to   { opacity: 1; transform: translateY(0); }
         }
-
-        /* ===========================
-           Responsive
-        =========================== */
-        @media (max-width: 520px) {
-            .header-inner { flex-direction: column; gap: 1.5rem; }
-            .avatar { width: 80px; height: 80px; font-size: 2rem; }
-        }
+        .anim-down { animation: fadeDown 0.8s ease both; }
+        .anim-up   { animation: fadeUp  0.8s ease both; }
     </style>
 </head>
-<body>
 
-<div class="container">
+<body class="bg-[#0d0d0d] text-cream min-h-screen overflow-x-hidden">
 
-    {{-- ── HEADER / HERO ── --}}
-    <header>
-        <div class="header-inner">
+<div class="max-w-3xl mx-auto px-6">
+
+    {{-- HEADER --}}
+    <header class="pt-20 pb-10 border-b border-[#2a2a2a] anim-down">
+        <div class="flex flex-wrap items-start gap-8">
 
             {{-- Avatar --}}
-            <div class="avatar-wrap">
+            <div class="shrink-0">
                 @if($profile['avatar'])
-                    <img class="avatar" src="{{ asset($profile['avatar']) }}" alt="{{ $profile['name'] }}">
+                    <img src="{{ asset($profile['avatar']) }}"
+                         alt="{{ $profile['name'] }}"
+                         class="w-28 h-28 rounded-full border-2 border-gold object-cover">
                 @else
-                    <div class="avatar">
+                    <div class="w-28 h-28 rounded-full border-2 border-gold bg-surface
+                                flex items-center justify-center font-serif text-5xl text-gold">
                         {{ strtoupper(substr($profile['name'], 0, 1)) }}
                     </div>
                 @endif
             </div>
 
             {{-- Info --}}
-            <div class="header-text">
-                <p class="label">Portfolio · About Me</p>
-                <h1>{{ $profile['name'] }}</h1>
-                <span class="degree-badge">{{ $profile['degree'] }}</span>
-                <p class="bio-text" style="margin-top:.6rem; font-size:.97rem;">{{ $profile['bio'] }}</p>
-                <p class="location">{{ $profile['location'] }}</p>
+            <div class="flex-1 min-w-[200px]">
+                <p class="font-mono text-[0.7rem] tracking-[0.18em] uppercase text-gold mb-1">
+                    Company Profile - AmbatronZ 
+                </p>
+                <h1 class="font-serif font-bold text-4xl text-cream leading-tight mb-2">
+                    {{ $profile['name'] }}
+                </h1>
+                <span class="inline-block font-mono text-xs text-sage border border-sage px-3 py-0.5 rounded-sm tracking-wide mb-3">
+                    {{ $profile['degree'] }}
+                </span>
+                <p class="text-cream/80 text-[0.97rem] leading-relaxed max-w-xl">
+                    {{ $profile['bio'] }}
+                </p>
+                <p class="font-mono text-xs text-muted mt-2">📍 {{ $profile['location'] }}</p>
 
-                <div class="socials">
+                <div class="flex flex-wrap gap-4 mt-4">
                     @if($profile['email'])
-                        <a class="social-link" href="mailto:{{ $profile['email'] }}">✉ Email</a>
+                        <a href="mailto:{{ $profile['email'] }}"
+                           class="font-mono text-xs text-muted border-b border-[#2a2a2a] hover:text-gold hover:border-gold transition-colors">
+                            ✉ Email
+                        </a>
                     @endif
                     @if($profile['github'])
-                        <a class="social-link" href="{{ $profile['github'] }}" target="_blank" rel="noopener">⌥ GitHub</a>
+                        <a href="{{ $profile['github'] }}" target="_blank" rel="noopener"
+                           class="font-mono text-xs text-muted border-b border-[#2a2a2a] hover:text-gold hover:border-gold transition-colors">
+                            ⌥ GitHub
+                        </a>
                     @endif
                     @if($profile['linkedin'])
-                        <a class="social-link" href="{{ $profile['linkedin'] }}" target="_blank" rel="noopener">in LinkedIn</a>
+                        <a href="{{ $profile['linkedin'] }}" target="_blank" rel="noopener"
+                           class="font-mono text-xs text-muted border-b border-[#2a2a2a] hover:text-gold hover:border-gold transition-colors">
+                            in LinkedIn
+                        </a>
                     @endif
                     @if($profile['portfolio'])
-                        <a class="social-link" href="{{ $profile['portfolio'] }}" target="_blank" rel="noopener">↗ Portfolio</a>
+                        <a href="{{ $profile['portfolio'] }}" target="_blank" rel="noopener"
+                           class="font-mono text-xs text-muted border-b border-[#2a2a2a] hover:text-gold hover:border-gold transition-colors">
+                            ↗ Portfolio
+                        </a>
                     @endif
                 </div>
             </div>
         </div>
     </header>
 
-    {{-- ── ABOUT ME (Custom, editable) ── --}}
-    <section>
-        <p class="section-label">About Me</p>
-        <div class="custom-about-box">
-            {{-- Ubah $custom_about di AboutController untuk mengisi bagian ini --}}
+    {{-- ABOUT ME --}}
+    <section class="py-12 border-b border-[#2a2a2a] anim-up" style="animation-delay:.1s">
+        <p class="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-gold mb-5 flex items-center section-line">
+            About Us
+        </p>
+        <div class="bg-surface border-l-4 border-gold px-7 py-5 rounded-r italic text-cream/90 leading-relaxed">
             {{ $custom_about }}
         </div>
     </section>
 
-    {{-- ── INTERESTS ── --}}
-    <section>
-        <p class="section-label">Interests</p>
-        <div class="interests-grid">
+    {{-- INTERESTS --}}
+    <section class="py-12 border-b border-[#2a2a2a] anim-up" style="animation-delay:.2s">
+        <p class="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-gold mb-5 flex items-center section-line">
+            The areas we explore.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             @foreach($interests as $item)
-            <div class="interest-card">
-                <span class="interest-icon">{{ $item['icon'] }}</span>
-                <p class="interest-title">{{ $item['title'] }}</p>
-                <p class="interest-desc">{{ $item['desc'] }}</p>
+            <div class="bg-surface border border-[#2a2a2a] rounded p-5 hover:border-gold hover:-translate-y-1 transition-all duration-200">
+                <span class="text-3xl block mb-2">{{ $item['icon'] }}</span>
+                <p class="font-serif font-bold text-cream mb-1">{{ $item['title'] }}</p>
+                <p class="text-sm text-muted leading-relaxed">{{ $item['desc'] }}</p>
             </div>
             @endforeach
         </div>
     </section>
 
-    {{-- ── SKILLS ── --}}
-    <section>
-        <p class="section-label">Skills & Tools</p>
-        <div class="skills-wrap">
+    {{-- SKILLS --}}
+    <section class="py-12 border-b border-[#2a2a2a] anim-up" style="animation-delay:.3s">
+        <p class="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-gold mb-5 flex items-center section-line">
+            Our Skills & Tools
+        </p>
+        <div class="flex flex-col gap-5">
             @foreach($skills as $group => $items)
             <div>
-                <p class="skill-group-label">{{ $group }}</p>
-                <div class="skill-tags">
+                <p class="font-mono text-[0.7rem] tracking-widest uppercase text-sage mb-2">{{ $group }}</p>
+                <div class="flex flex-wrap gap-2">
                     @foreach($items as $skill)
-                    <span class="skill-tag">{{ $skill }}</span>
+                    <span class="font-mono text-xs text-cream bg-[#1c1c1c] border border-[#2a2a2a] px-3 py-1 rounded-sm hover:border-gold transition-colors">
+                        {{ $skill }}
+                    </span>
                     @endforeach
                 </div>
             </div>
@@ -423,9 +167,9 @@
         </div>
     </section>
 
-    {{-- ── FOOTER ── --}}
-    <footer>
-        <p class="footer-text">
+    {{-- FOOTER --}}
+    <footer class="py-8 text-center">
+        <p class="font-mono text-xs text-muted tracking-wide">
             &copy; {{ date('Y') }} {{ $profile['name'] }} &mdash; Built with Laravel &amp; ♥ from {{ $profile['location'] }}
         </p>
     </footer>

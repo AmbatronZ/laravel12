@@ -9,10 +9,10 @@ class AboutController extends Controller
     public function index()
     {
         $profile = [
-            'name'     => 'Aldino Maytata Prandila',
-            'degree'   => 'D3 – Informatics Engineering',
+            'name'     => 'AmbatronZ Studio',
+            'degree'   => 'Game Developer and Mobile Apps Developer ',
             'location' => 'Lamongan, East Java, Indonesia',
-            'bio'      => 'Informatics engineering student with an interest in game development and app development, and has a hobby of studying novel classical literature and western philosophy from the classical-modern era.',
+            'bio'      => '"We provide happiness to our family member, to inspire people, and build a better world to live in"',
             'avatar'   => null, 
             'email'    => 'aldinomaytatap@email.com',     
             'github'   => 'https://github.com/ambatronz', 
@@ -21,10 +21,10 @@ class AboutController extends Controller
         ];
 
         $skills = [
-            'Programming' => ['PHP', 'GDScript', 'C++', 'Java'],
-            'Web Dev'     => ['Laravel', 'React', 'Vite', 'HTML/CSS'],
-            'Game Dev'    => ['Unity', 'Godot Engine', 'GDScript (Game Logic)'],
-            'Tools'       => ['Git', 'VS Code', 'MySQL', 'Canva'],
+            'Programming' => ['PHP', 'GDScript', 'C++', 'Java', 'Dart'],
+            'Web Dev'     => ['Laravel', 'React', 'Vite'],
+            'Game Dev'    => ['Unity', 'Godot Engine', 'GDScript & C Sharp / C# (Game Logic)'],
+            'Tools'       => ['Git','Flutter', 'VS Code', 'MySQL', 'Canva'],
         ];
 
         $interests = [
@@ -39,19 +39,19 @@ class AboutController extends Controller
                 'desc'  => 'Crafting mobile and web applications that solve real-world problems.',
             ],
             [
-                'icon'  => '📚',
-                'title' => 'Novel Author',
-                'desc'  => 'Exploring novels from Fantasy to History and hope can make my own novel with huge worldbuild',
+                'icon'  => '🌐',
+                'title' => 'Web Designer',
+                'desc'  => 'Exploring and make websites',
             ],
             [
-                'icon'  => '🧠',
-                'title' => 'Western Philosophy',
-                'desc'  => 'Deep-diving into classical to modern Western thought — Franz Kafka, Nietzsche, Camus, and beyond.',
+                'icon'  => '🎨',
+                'title' => 'Art Design',
+                'desc'  => 'Deep-diving into classical to modern Art Design and ilustrator',
             ],
         ];
 
         // Tambahan: section "About Me" bebas yang bisa kamu isi sendiri
-        $custom_about = "          My name is Aldino Maytata Prandila, and I'm a student at the Surabaya State Electronics Polytechnic, majoring in informatics engineering. I enjoy playing games, exercising, and drawing. I have a strong interest in gaming and aspire to become a game developer.";
+        $custom_about = " Kami adalah studio indie yang berfokus pada pembuatan aplikasi mobile dan game mobile untuk menyebarkan kebahagiaan dan mudahkan kehidupan, anggap saja begitu. ";
         return view('about', compact('profile', 'skills', 'interests', 'custom_about'));
     }
 }
