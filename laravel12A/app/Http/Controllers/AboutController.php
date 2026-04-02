@@ -9,6 +9,7 @@ class AboutController extends Controller
     public function index()
     {
         $profile = [
+            
             'name'     => 'AmbatronZ Studio',
             'degree'   => 'Game Developer and Mobile Apps Developer ',
             'location' => 'Lamongan, East Java, Indonesia',
@@ -17,7 +18,7 @@ class AboutController extends Controller
             'email'    => 'aldinomaytatap@email.com',     
             'github'   => 'https://github.com/ambatronz', 
             'linkedin' => 'https://linkedin.com/in/aldinomaytataprandila', 
-            'portfolio'=> null, // ← isi URL portfolio jika ada
+            'portfolio'=> '',
         ];
 
         $skills = [
@@ -50,7 +51,6 @@ class AboutController extends Controller
             ],
         ];
 
-        // Tambahan: section "About Me" bebas yang bisa kamu isi sendiri
         $custom_about = " Kami adalah studio indie yang berfokus pada pembuatan aplikasi mobile dan game mobile untuk menyebarkan kebahagiaan dan mudahkan kehidupan, anggap saja begitu. ";
         return view('about', compact('profile', 'skills', 'interests', 'custom_about'));
     }
