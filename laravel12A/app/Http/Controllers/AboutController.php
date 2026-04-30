@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Partner;
 use Illuminate\Http\Request;
 
 class AboutController extends Controller
@@ -9,49 +10,29 @@ class AboutController extends Controller
     public function index()
     {
         $profile = [
-            'name'     => 'AmbatronZ Studio',
-            'degree'   => 'Game Developer and Mobile Apps Developer ',
+            'name'     => 'RenovaSIMS',
+            'degree'   => 'Home Renovation Simulation & Cost Estimation',
             'location' => 'Lamongan, East Java, Indonesia',
-            'bio'      => '"We provide happiness to our family member, to inspire people, and build a better world to live in"',
-            'avatar'   => null, 
-            'email'    => 'aldinomaytatap@email.com',     
-            'github'   => 'https://github.com/ambatronz', 
-            'linkedin' => 'https://linkedin.com/in/aldinomaytataprandila', 
-            'portfolio'=> null, // ← isi URL portfolio jika ada
-        ];
-
-        $skills = [
-            'Programming' => ['PHP', 'GDScript', 'C++', 'Java', 'Dart'],
-            'Web Dev'     => ['Laravel', 'React', 'Vite'],
-            'Game Dev'    => ['Unity', 'Godot Engine', 'GDScript & C Sharp / C# (Game Logic)'],
-            'Tools'       => ['Git','Flutter', 'VS Code', 'MySQL', 'Canva'],
+            'bio'      => 'We help you simulate the look of your dream home with material cost estimates and up to 90% accuracy. Visualize your ideal living space before breaking ground.',
+            'avatar'   => null,
+            'email'    => 'hello@renovasims.id',
+            'github'   => 'https://github.com/renovasims',
+            'linkedin' => 'https://linkedin.com/company/renovasims',
+            'portfolio'=> null,
         ];
 
         $interests = [
-            [
-                'icon'  => '🎮',
-                'title' => 'Game Development',
-                'desc'  => 'Building interactive experiences through game mechanics, storytelling, and design.',
-            ],
-            [
-                'icon'  => '📱',
-                'title' => 'App Development',
-                'desc'  => 'Crafting mobile and web applications that solve real-world problems.',
-            ],
-            [
-                'icon'  => '🌐',
-                'title' => 'Web Designer',
-                'desc'  => 'Exploring and make websites',
-            ],
-            [
-                'icon'  => '🎨',
-                'title' => 'Art Design',
-                'desc'  => 'Deep-diving into classical to modern Art Design and ilustrator',
-            ],
+            ['icon' => '🏠', 'title' => 'Home Appearance Simulation', 'desc' => 'Visualize the interior and exterior design of your dream home in real-time before renovation begins.'],
+            ['icon' => '💰', 'title' => 'Accurate Cost Estimation',   'desc' => 'Get building material cost estimates with 90% accuracy based on current market prices.'],
+            ['icon' => '📱', 'title' => 'Mobile Application',         'desc' => 'Access simulations anytime, anywhere through a lightweight and intuitive mobile app.'],
+            ['icon' => '📐', 'title' => 'Floor Plan & Layout',        'desc' => 'Interactively design room layouts and see the results instantly in a 3D view.'],
         ];
 
-        // Tambahan: section "About Me" bebas yang bisa kamu isi sendiri
-        $custom_about = " Kami adalah studio indie yang berfokus pada pembuatan aplikasi mobile dan game mobile untuk menyebarkan kebahagiaan dan mudahkan kehidupan, anggap saja begitu. ";
-        return view('about', compact('profile', 'skills', 'interests', 'custom_about'));
+        $custom_about = "RenovaSIMS is a technology-based home renovation simulation platform designed to help anyone plan their ideal living space with ease. With modern rendering technology and a continuously updated building material price database, we deliver an accurate, simple, and enjoyable renovation planning experience — right from the palm of your hand.";
+
+        // Ambil partner aktif dari database
+        $partners = Partner::active()->get();
+
+        return view('about', compact('profile', 'interests', 'custom_about', 'partners'));
     }
 }
