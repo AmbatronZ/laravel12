@@ -150,7 +150,7 @@
                     <div class="flex gap-3 pt-2">
                         <button type="submit"
                                 class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition-colors shadow-sm">
-                            {{ $partner ? ' Save Changes' : ' Add Partner' }}
+                            {{ $partner ? '💾 Save Changes' : '➕ Add Partner' }}
                         </button>
                         <a href="{{ route('admin.partners.index') }}"
                            class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors">

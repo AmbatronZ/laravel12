@@ -28,6 +28,10 @@
                    class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold">
                     🤝 Partners
                 </a>
+                <a href="{{ route('admin.terms.index') }}"
+                class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white text-sm transition-colors">
+                    📄 Terms & Conditions
+                </a>
                 <a href="{{ route('about') }}"
                    class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white text-sm transition-colors">
                     🌐 View Site
